@@ -1,0 +1,313 @@
+/* ==========================================================================
+   starter/css/components.css — ds-edfuture@0.2.1
+   両 LP で 2 回以上現れた部品の実装。仕様と Do/Don't は components/*.md、型は patterns/*.md。
+   値は全部 var(--ed-*)。色・px の直書きは scripts/check_tokens.py が落とす。
+   ========================================================================== */
+
+/* ---------- FV（写真型・構造契約は patterns/fv-structure.md） ----------
+   min-height 100dvh ＋ flex 縦積み ＋ 余白を吸う .fv__spacer。写真は節の内側（body 直下の fixed にしない）。
+   膜は掛けず文字影で読ませる（kifu）。写真が明るいなら .fv--veil を足す */
+.fv {
+  position: relative;
+  overflow: hidden;
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  padding: var(--ed-space-4) 0 var(--ed-space-10);
+}
+.fv__bg { position: absolute; inset: 0; z-index: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 40%; }
+.fv--veil::before { content: ''; position: absolute; inset: 0; z-index: 0; background: linear-gradient(to bottom, var(--ed-color-scrim-1), var(--ed-color-scrim-2) 60%, var(--ed-color-scrim-3)); }
+.fv__brand { position: relative; z-index: 1; display: flex; align-items: center; gap: var(--ed-space-2); font-family: var(--ed-font-heading); font-weight: 700; font-size: var(--ed-text-body-s-font-size); line-height: 1.6; }
+.fv__brand img { width: 26px; height: 26px; border-radius: 50%; filter: drop-shadow(0 1px 4px var(--ed-color-scrim-edge)); }
+.fv__spacer { flex: 1; min-height: 0; }
+.fv__body { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: flex-start; gap: var(--ed-space-4); }
+.fv__body h1 { text-shadow: 0 2px 12px var(--ed-color-scrim-edge), 0 1px 3px var(--ed-color-scrim-3); }
+.fv__lead { font-weight: 700; text-shadow: 0 1px 6px var(--ed-color-scrim-edge); }
+.fv__tag { display: inline-block; padding: var(--ed-space-1) var(--ed-space-3); border: 2px solid var(--ed-color-accent); border-radius: var(--ed-radius-s); color: var(--ed-color-accent); font-weight: 700; font-size: var(--ed-text-label-font-size); line-height: 1.4; letter-spacing: 0.02em; text-shadow: 0 1px 5px var(--ed-color-scrim-edge); }
+/* 背の低い機種（SE 667px）は余白だけ詰める。transform で下げた要素は margin でなく transform 自体を外す（fv.md） */
+@media (max-width: 767px) and (max-height: 750px) {
+  .fv { padding-bottom: var(--ed-space-7); }
+  .fv__body { gap: var(--ed-space-3); }
+}
+/* ---- 写真なし型 .fv--plain（写真を使わない設計のときの正規形。「写真が後で届く」は placeholder を使う＝別物） ----
+   地は最深えんじ＋上端中央に差し色の放射光（WT の暗い節と同じ）。写真の代わりに余白を吸うのは前後 2 つの伸縮要素（等分）で、
+   節の下 padding 56px が加わるぶん文字の塊は**中央よりやや上**（上の余白 : 下の余白 ≈ 1 : 1.3。実測 390×844 で上端 31%）。
+   背の低い機種では伸縮要素が先に 0 まで縮み（flex-basis 0）、文字は溢れない */
+.fv--plain { background: var(--ed-color-surface-brand-deep); }
+.fv--plain::before { content: ''; position: absolute; inset: 0; z-index: 0; pointer-events: none; background: radial-gradient(90% 55% at 50% 0%, var(--ed-color-fill-accent), transparent 60%); }
+.fv--plain::after  { content: ''; order: -1; flex: 1 1 0; min-height: 0; }       /* 上の伸縮（ブランドバーの直後） */
+.fv--plain .fv__brand { order: -2; }
+.fv--plain .fv__spacer { order: 1; flex: 1 1 0; }                               /* 下の伸縮（文字の後）。order:1 で body の後ろへ回す（0 のままだと DOM 順で body の前に残り、文字塊が底に落ちる＝実測 53%） */
+.fv--plain .fv__body h1, .fv--plain .fv__lead { text-shadow: none; }           /* 膜も影も要らない（地は不透明） */
+
+/* ---------- 主 CTA（黄のピル・2 段） ---------- */
+.btn {
+  position: relative;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--ed-space-1);
+  min-height: var(--ed-button-primary-min-height);
+  padding: var(--ed-button-primary-padding-y) var(--ed-button-primary-padding-x);
+  background: var(--ed-button-primary-bg);
+  color: var(--ed-button-primary-fg);
+  border-radius: var(--ed-button-primary-radius);
+  box-shadow: var(--ed-button-primary-shadow);
+  text-decoration: none;
+  text-align: center;
+  font-family: var(--ed-button-primary-text-font-family);
+  font-size: var(--ed-button-primary-text-font-size);
+  font-weight: var(--ed-button-primary-text-font-weight);
+  line-height: var(--ed-button-primary-text-line-height);
+  letter-spacing: var(--ed-button-primary-text-letter-spacing);
+  transition: transform var(--ed-motion-duration-fast), box-shadow var(--ed-motion-duration-fast), background-color var(--ed-motion-duration-fast);
+}
+.btn__sub {
+  font-family: var(--ed-button-primary-sub-text-font-family);
+  font-size: var(--ed-button-primary-sub-text-font-size);
+  font-weight: var(--ed-button-primary-sub-text-font-weight);
+  line-height: var(--ed-button-primary-sub-text-line-height);
+  letter-spacing: var(--ed-button-primary-sub-text-letter-spacing);
+  opacity: var(--ed-button-primary-sub-opacity);
+  white-space: nowrap;
+}
+.btn__main { white-space: nowrap; }
+.btn--block { display: flex; width: 100%; max-width: 360px; margin-left: auto; margin-right: auto; }
+@media (hover: hover) and (pointer: fine) {
+  .btn:hover { transform: translateY(calc(-1 * var(--ed-button-primary-lift))); box-shadow: var(--ed-button-primary-shadow-hover); background: var(--ed-button-primary-bg-hover); }
+}
+.btn:active { transform: translateY(0); }
+@media (prefers-reduced-motion: reduce) { .btn { transition: none; } .btn:hover { transform: none; } }
+
+/* CTA ブロック＝ボタン＋直下の安心コピー（cta-core.md） */
+.cta-block { display: flex; flex-direction: column; align-items: center; gap: var(--ed-space-3); text-align: center; }
+.cta-block__note { font-size: var(--ed-text-caption-font-size); line-height: var(--ed-text-caption-line-height); color: var(--lp-fg-muted, var(--ed-color-text-muted)); }
+[data-surface="photo"] .cta-block__note { color: var(--ed-color-text-on-dark); text-shadow: 0 1px 5px var(--ed-color-scrim-edge); }
+
+/* ---------- 追従CTA（右端・縦書き） ---------- */
+.side-cta {
+  position: fixed;
+  right: max(0px, calc((100vw - var(--ed-layout-sp-max-width)) / 2));  /* body が中央寄せのときは本文の右端に吸着 */
+  top: 62%;                                                              /* 親指の届く帯（両 LP 同値） */
+  z-index: 60;
+  writing-mode: vertical-rl;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--ed-space-1);
+  padding: var(--ed-sticky-cta-padding-y) var(--ed-sticky-cta-padding-x);
+  background: var(--ed-sticky-cta-bg);
+  color: var(--ed-sticky-cta-fg);
+  text-decoration: none; text-align: center;
+  border-radius: var(--ed-sticky-cta-radius) 0 0 var(--ed-sticky-cta-radius);
+  box-shadow: var(--ed-sticky-cta-shadow);
+  transform: translate(100%, -50%);
+  opacity: 0; visibility: hidden; pointer-events: none;                 /* 隠している間はタブ順からも外す */
+  transition: transform 420ms var(--ed-motion-ease-out), opacity 300ms var(--ed-motion-ease-out);
+}
+.side-cta.is-on { transform: translate(0, -50%); opacity: 1; visibility: visible; pointer-events: auto; }
+.side-cta:active { transform: translate(2px, -50%); }
+.side-cta__sub  { font-size: var(--ed-sticky-cta-sub-size); font-weight: 700; line-height: 1.2; opacity: var(--ed-button-primary-sub-opacity); white-space: nowrap; }
+.side-cta__main { font-size: var(--ed-sticky-cta-main-size); font-weight: var(--ed-button-primary-text-font-weight); line-height: 1.25; letter-spacing: 0.02em; white-space: nowrap; }
+@media (prefers-reduced-motion: reduce) { .side-cta { transition: opacity 200ms linear; } }
+/* ★本文に被らせない: 追従CTA が出る区間の節に data-side-cta-pad を付け、右に逃げ幅を取る。
+   kifu は 57px の板が 20px のガターに乗って本文へ 37px 食い込んでいた（kifu-analysis §8.3 Q1）。
+   逃げ幅は固定にする（表示のたびに動かすと本文が左右に揺れる） */
+:root { --lp-side-cta-pad: 37px; }
+[data-side-cta-pad] .wrap { padding-right: calc(var(--ed-space-gutter) + var(--lp-side-cta-pad)); }
+
+/* ---------- カード・タイル ---------- */
+.card {
+  background: var(--ed-color-surface-light);
+  color: var(--ed-color-text);
+  border-radius: var(--ed-card-radius);
+  padding: var(--ed-card-padding-y) var(--ed-card-padding-x);
+  box-shadow: var(--ed-card-shadow);
+  border-left: var(--ed-card-accent-bar) solid var(--ed-color-brand);
+  --lp-fg-muted: var(--ed-color-text-muted);
+  --lp-stat: var(--ed-stat-color-on-light);
+}
+.card > * + * { margin-top: var(--ed-space-3); }
+.card--tile { border-radius: var(--ed-card-tile-radius); border-left: 0; }
+.card--dark { background: var(--ed-color-surface-brand); color: var(--ed-color-text-on-dark-soft); border-left: 0; --lp-fg-muted: var(--ed-color-text-on-dark-muted); --lp-stat: var(--ed-stat-color-on-dark); }
+.card--float { box-shadow: var(--ed-shadow-float); border-left: 0; border-radius: var(--ed-radius-l); }
+.card__title { color: var(--ed-color-text); }
+.card--dark .card__title { color: var(--ed-color-text-on-dark); }
+
+/* ---------- バッジ・ラベル（ピル） ---------- */
+/* 色は data-surface が --lp-badge-* に配る（明地: えんじ系／暗地: 白 18% の面＋白字）。暗地用の別クラスは要らない */
+.badge {
+  display: inline-block;
+  padding: var(--ed-space-1) var(--ed-space-3);
+  border-radius: var(--ed-radius-pill);
+  background: var(--lp-badge-bg, var(--ed-badge-bg));
+  color: var(--lp-badge-fg, var(--ed-badge-fg));
+  font-family: var(--ed-badge-text-font-family); font-size: var(--ed-badge-text-font-size); font-weight: var(--ed-badge-text-font-weight); line-height: var(--ed-badge-text-line-height); letter-spacing: var(--ed-badge-text-letter-spacing);
+  white-space: nowrap;
+}
+.badge--soft { background: var(--lp-badge-soft-bg, var(--ed-badge-soft-bg)); color: var(--lp-badge-soft-fg, var(--ed-badge-soft-fg)); }
+.badge--cta  { background: var(--ed-color-cta); color: var(--ed-color-on-cta); }                       /* CV 塗り（おすすめ等）。地を問わない */
+.badge--outline { background: transparent; border: 2px solid var(--ed-color-accent); color: var(--ed-color-accent); border-radius: var(--ed-radius-s); }  /* 黄の枠だけ。暗地・写真上専用（kifu FV のハッシュタグ） */
+.badge--on-dark { background: var(--ed-badge-on-dark-bg); color: var(--ed-badge-on-dark-fg); }        /* data-surface を付けられない場所（カード内等）で暗地の見た目を明示するとき */
+
+/* ---------- 数字（主役の数字＋小さい単位＋ラベル） ---------- */
+.stat { display: flex; flex-direction: column; gap: var(--ed-space-1); }
+.stat__val {
+  font-family: var(--ed-stat-text-font-family); font-size: var(--ed-stat-text-font-size); font-weight: var(--ed-stat-text-font-weight); line-height: var(--ed-stat-text-line-height); letter-spacing: var(--ed-stat-text-letter-spacing);
+  color: var(--lp-stat, var(--ed-stat-color-on-light));
+  font-variant-numeric: tabular-nums;
+}
+.stat__val small { font-size: calc(1em * var(--ed-stat-unit-scale)); margin-left: 0.1em; }
+.stat__label { font-family: var(--ed-stat-label-font-family); font-size: var(--ed-stat-label-font-size); font-weight: var(--ed-stat-label-font-weight); line-height: var(--ed-stat-label-line-height); color: var(--lp-fg-muted, var(--ed-color-text-muted)); }
+/* 時点はラベルと分けて置く（「累計参加者（2025年度）」のように続けると「度）」だけが次行に落ちる） */
+.stat__when { display: block; white-space: nowrap; font-size: var(--ed-text-caption-font-size); opacity: 0.85; }
+/* 列数は個数で選ぶ: 2 個 → --2（SP/PC とも 2 列）、3 個 → 既定（SP 3 列・ラベル 6 字以内）、4 個 → --4（SP 2×2・PC 4 列） */
+.stat-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--ed-space-3); }
+.stat-row--2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.stat-row--4 { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--ed-space-4) var(--ed-space-3); }
+
+/* ---------- 手順・役割の 3 項目（番号ピル＋見出し＋本文。kifu ロードマップの年号ピル＋本文が原型） ----------
+   同じカードを 3 枚縦に並べるより、番号で「順序・役割の違い」を見せる。並べて比較する価値がある 3 項目にだけカードを使う */
+/* 置き方: <div class="wrap"><ol class="steps">…</ol></div>（.steps 自体に .wrap を付けない）。番号ピルは固定幅 48px＝本文の左端が 01/02/03 で揃う */
+.steps { counter-reset: step; display: flex; flex-direction: column; gap: var(--ed-space-5); }
+.steps > li { counter-increment: step; display: grid; grid-template-columns: var(--ed-space-9) 1fr; gap: var(--ed-space-1) var(--ed-space-4); align-items: start; }
+.steps > li::before { content: counter(step, decimal-leading-zero); grid-row: 1 / span 2; display: flex; justify-content: center; align-items: center; width: var(--ed-space-9); height: var(--ed-space-7); font-family: var(--ed-font-numeric); font-weight: 700; font-size: var(--ed-text-h4-font-size); line-height: 1; font-variant-numeric: tabular-nums; border-radius: var(--ed-radius-pill); background: var(--lp-badge-soft-bg, var(--ed-badge-soft-bg)); color: var(--lp-badge-soft-fg, var(--ed-badge-soft-fg)); }
+.steps__title { font-family: var(--ed-text-h4-font-family); font-size: var(--ed-text-h4-font-size); font-weight: var(--ed-text-h4-font-weight); line-height: var(--ed-text-h4-line-height); letter-spacing: var(--ed-text-h4-letter-spacing); color: var(--lp-heading, var(--ed-color-brand)); }
+.steps > li > p { grid-column: 2; }
+
+/* ---------- FAQ（罫線区切り・「＋」が 45° 回る） ---------- */
+.faq { padding-left: var(--ed-space-gutter); padding-right: var(--ed-space-gutter); }
+.faq__item { border-bottom: 1px solid var(--ed-faq-line); }
+.faq__item h3 { margin: 0; font-weight: 400; }
+.faq__q {
+  width: 100%; display: flex; justify-content: space-between; align-items: center; gap: var(--ed-space-3);
+  padding: var(--ed-faq-padding-y) 0; text-align: left;
+  font-family: var(--ed-text-body-font-family); font-size: var(--ed-faq-question-size); font-weight: var(--ed-faq-question-weight); line-height: 1.5; letter-spacing: 0;
+  color: var(--ed-color-text);
+}
+/* 「＋」は書体でなく CSS で描く（300 ウェイトを読み込まない・サブセットに字を足さない） */
+.faq__ico { position: relative; flex: 0 0 auto; width: var(--ed-faq-icon-size); height: var(--ed-faq-icon-size); color: var(--ed-faq-icon-color); transition: transform var(--ed-motion-duration-fast); }
+.faq__ico::before, .faq__ico::after { content: ''; position: absolute; left: 50%; top: 50%; width: 60%; height: 1.5px; background: currentColor; transform: translate(-50%, -50%); }
+.faq__ico::after { transform: translate(-50%, -50%) rotate(90deg); }
+.faq__item.is-open .faq__ico { transform: rotate(45deg); }
+.faq__a { display: grid; grid-template-rows: 0fr; transition: grid-template-rows var(--ed-faq-duration) var(--ed-motion-ease-out); }
+.faq__a > p { overflow: hidden; min-height: 0; margin: 0; padding: 0; font-size: var(--ed-faq-answer-size); line-height: var(--ed-faq-answer-line); color: var(--ed-color-text-muted); letter-spacing: 0; transition: padding var(--ed-faq-duration) var(--ed-motion-ease-out); }
+.faq__a[hidden] { display: none; }
+.faq__item.is-open .faq__a { grid-template-rows: 1fr; }
+.faq__item.is-open .faq__a > p { padding-bottom: var(--ed-faq-padding-y); }
+.no-js .faq__a[hidden] { display: grid; }
+.no-js .faq__a { grid-template-rows: 1fr; }
+.no-js .faq__a > p { padding-bottom: var(--ed-faq-padding-y); }
+.faq__a a { text-decoration: underline; text-underline-offset: 2px; display: inline-flex; align-items: center; gap: 3px; }
+
+/* ---------- 外部リンク印（FAQ・フッターで同じ path） ---------- */
+.ext { width: 11px; height: 11px; flex: none; opacity: 0.6; }
+
+/* ---------- 最終CTA（写真＋2 枚の幕＋黄の額縁。両 LP 同値） ---------- */
+.final {
+  position: relative; overflow: hidden;
+  min-height: 85vh;
+  display: flex; align-items: center; justify-content: center; text-align: center;
+  background: var(--ed-color-surface-brand-deep);
+  color: var(--ed-color-text-on-dark);
+}
+.final__bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 25%; }
+.final__veil {
+  position: absolute; inset: 0; pointer-events: none;
+  background:
+    radial-gradient(ellipse 130% 75% at 50% 8%, transparent 35%, var(--ed-color-scrim-edge) 100%),
+    linear-gradient(to bottom, var(--ed-color-scrim-1) 0%, var(--ed-color-scrim-2) 42%, var(--ed-color-scrim-3) 100%);
+}
+.final__frame { position: absolute; inset: var(--ed-final-cta-frame-inset); border: 1px solid var(--ed-final-cta-frame-line); pointer-events: none; }
+.final__frame::before, .final__frame::after { content: ''; position: absolute; width: var(--ed-final-cta-corner-size); height: var(--ed-final-cta-corner-size); border: var(--ed-final-cta-corner-width) solid var(--ed-final-cta-corner-color); }
+.final__frame::before { top: -1px; left: -1px; border-right: 0; border-bottom: 0; }
+.final__frame::after  { bottom: -1px; right: -1px; border-left: 0; border-top: 0; }
+.final__inner { position: relative; z-index: 1; width: 100%; padding: var(--ed-space-10) var(--ed-space-gutter) var(--ed-space-8); display: flex; flex-direction: column; align-items: center; gap: var(--ed-space-7); }
+.final__title { color: var(--ed-color-text-on-dark); text-shadow: 0 2px 24px var(--ed-color-scrim-2); }
+.final__title::before { content: ''; display: block; width: 48px; height: 3px; margin: 0 auto var(--ed-space-5); background: var(--ed-color-accent); border-radius: var(--ed-radius-pill); box-shadow: 0 0 14px var(--ed-color-line-accent-strong); }
+.final__title span { display: block; }
+/* 写真なし型 .final--plain: <img class="final__bg"> を置かず、幕の代わりに放射光。額縁と黄バーはそのまま（核） */
+.final--plain .final__veil { background: radial-gradient(90% 55% at 50% 0%, var(--ed-color-fill-accent), transparent 60%); }
+.final--plain .final__title { text-shadow: none; }
+
+/* ---------- 吹き出し（マスコットのセリフ・写真から飛び出す補足） ---------- */
+.say {
+  position: relative; display: inline-block; max-width: 280px;
+  padding: var(--ed-bubble-padding-y) var(--ed-bubble-padding-x);
+  background: var(--ed-bubble-bg); color: var(--ed-bubble-fg);
+  border-radius: var(--ed-bubble-radius); box-shadow: var(--ed-bubble-shadow);
+  font-size: var(--ed-text-body-s-font-size); line-height: 1.6; font-weight: 500;
+}
+.say::after { content: ''; position: absolute; right: 22px; bottom: -5px; width: 12px; height: 12px; background: inherit; transform: rotate(45deg); }
+/* ポップ（しっぽの根元を原点に .76→1 で跳ねる。両 LP 同じ曲線。跳ねを使うのは吹き出しだけ） */
+.say.is-pop { transform-origin: 90% 100%; animation: say-pop 460ms var(--ed-motion-ease-bounce) both; }
+@keyframes say-pop { from { opacity: 0; transform: scale(0.76); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .say.is-pop { animation: none; } }
+
+/* ---------- 面の小物: 導入箱・暗地の半透明帯 ---------- */
+.callout { background: var(--ed-color-fill-brand-3); border-radius: var(--ed-radius-m); padding: var(--ed-card-padding-y) var(--ed-card-padding-x); font-weight: 700; }          /* kifu .roadmap-lead（えんじ 14%） */
+.band--scrim { background: var(--ed-color-scrim-brand); padding: var(--ed-space-8) var(--ed-space-gutter); }                                                            /* kifu 引用帯・ティア本文（えんじ 50%） */
+
+/* ---------- フッター（4 ゾーン。両 LP 同値） ---------- */
+.foot {
+  background: linear-gradient(180deg, var(--ed-footer-bg-start) 0%, var(--ed-footer-bg-end) 100%);
+  color: var(--ed-color-text-on-dark);
+  padding: var(--ed-space-9) var(--ed-space-gutter) 0;
+  text-align: center;
+}
+.foot__brandzone { display: flex; flex-direction: column; align-items: center; gap: var(--ed-space-3); margin-bottom: 22px; }
+.foot__brandrow { display: flex; align-items: center; justify-content: center; gap: 14px; }
+.foot__logo { width: 48px; height: 48px; border-radius: 50%; }
+.foot__brand { font-family: var(--ed-font-heading); font-size: var(--ed-footer-brand-size); font-weight: 700; letter-spacing: 0.04em; line-height: 1.8; }
+.foot__tagline { font-size: var(--ed-footer-tagline-size); letter-spacing: 0.06em; color: var(--ed-footer-tagline-color); }
+.foot__social { display: flex; justify-content: center; gap: var(--ed-space-6); padding-bottom: 30px; margin-bottom: 30px; border-bottom: 1px solid var(--ed-color-line-on-dark); }
+/* 押下域を 26→44px に。箱だけ広げて負 margin で相殺するので並びは 1px も変わらない */
+.foot__social a {
+  display: grid; place-items: center;
+  width: var(--ed-footer-social-hit); height: var(--ed-footer-social-hit);
+  margin: calc((var(--ed-footer-social-icon) - var(--ed-footer-social-hit)) / 2);
+  color: var(--ed-color-text-on-dark); opacity: 0.85;
+  transition: opacity var(--ed-motion-duration-fast), transform var(--ed-motion-duration-fast);
+}
+.foot__social a:hover { opacity: 1; transform: translateY(-2px); }
+.foot__social svg { width: var(--ed-footer-social-icon); height: var(--ed-footer-social-icon); }
+.foot__about { max-width: 360px; margin: 0 auto; text-align: left; }
+.foot__about-label { font-family: var(--ed-font-heading); font-size: var(--ed-footer-list-size); font-weight: 700; letter-spacing: var(--ed-footer-label-tracking); text-align: center; margin-bottom: 18px; }
+.foot__about dl { font-size: var(--ed-footer-list-size); line-height: 1.65; }
+.foot__row { display: flex; gap: 14px; padding: 9px 0 9px 44px; border-bottom: 1px solid var(--ed-color-line-on-dark); }
+.foot__row:last-child { border-bottom: 0; }
+.foot__row dt { flex: 0 0 72px; color: var(--ed-color-text-on-dark-muted); letter-spacing: 0.04em; white-space: nowrap; }  /* kifu の白 .5（4.43:1）→ muted .65（6.56:1） */
+.foot__row dd { flex: 1; color: var(--ed-color-text-on-dark-soft); }
+.foot__row dd a { text-decoration: none; display: inline-flex; align-items: center; gap: 5px; padding: 10px 0; margin: -10px 0; }  /* 行内リンクの押下域を 44px に */
+.foot__row dd a:hover { opacity: 0.7; }
+.foot__bottom { margin-top: 36px; padding: 18px var(--ed-space-gutter); margin-left: calc(-1 * var(--ed-space-gutter)); margin-right: calc(-1 * var(--ed-space-gutter)); background: var(--ed-footer-band); }
+.foot__copy { font-size: var(--ed-text-caption-font-size); letter-spacing: 0.03em; color: var(--ed-color-text-on-dark-muted); }
+
+/* ========================================================================== */
+/* PC（768px 以上） */
+/* ========================================================================== */
+@media (min-width: 768px) {
+  .fv { padding-top: var(--ed-space-7); padding-bottom: var(--ed-space-11); }
+  /* FV だけは中央 720px 桁のガター（1280 で 280px）を使わない。kifu desktop.css の left:110px に合わせ、
+     文字の塊は左寄せ・最大 560px。.wrap の両側 280px をそのまま使うと中身の幅が 0 になり 1 字ずつ縦に落ちる（実測で発生） */
+  .fv .wrap { padding-left: max(32px, 8.6vw); padding-right: max(32px, 8.6vw); }
+  .fv__body > * { max-width: 560px; }
+  .fv__brand img { width: 40px; height: 40px; }
+  .side-cta { right: 0; }
+  [data-side-cta-pad] .wrap { padding-right: var(--ed-space-gutter); }   /* PC のガターは広いので逃げ幅は要らない */
+  .stat-row--4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .faq { width: min(960px, calc(100% - 64px)); margin-left: auto; margin-right: auto; padding-left: 0; padding-right: 0; }
+  .final { min-height: 100vh; }
+  .final__bg { object-position: center 22%; }
+  .final__inner { gap: var(--ed-space-10); }
+  .final__title::before { width: 68px; }
+  .foot { padding-top: var(--ed-space-11); }
+  .foot__brandzone { gap: var(--ed-space-4); margin-bottom: 32px; }
+  .foot__logo { width: 64px; height: 64px; }
+  .foot__social { gap: var(--ed-space-7); padding-bottom: 40px; margin-bottom: 40px; }
+  .foot__about { max-width: 560px; }
+  .foot__about-label { margin-bottom: 24px; }
+  .foot__about dl { line-height: 1.75; }
+  .foot__row { padding: 13px 0 13px 60px; }
+  .foot__row dt { flex-basis: 90px; }
+  .foot__bottom { margin-top: 48px; padding: 24px var(--ed-space-gutter); }
+}

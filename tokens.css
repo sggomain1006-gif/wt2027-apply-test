@@ -1,0 +1,359 @@
+/* ==========================================================================
+   ds-edfuture@0.2.1 — tokens.css（生成物・手編集禁止）
+   正: tokens.json  生成: python3 scripts/build_tokens.py
+   3 層: --ed-base-*（primitive・LP から直接参照禁止）/ --ed-{color,font,text,space,radius,shadow,motion,layout}-*（semantic）/ --ed-{部品}-*（component）
+   テーマ: themes/{lp}.css が後読みで themeable 印のトークンだけを上書きする
+   案件固有の値は --lp-* に置く（--ed-* を増やさない）
+   ========================================================================== */
+:root {
+
+  /* ---- primitive（base）— LP の CSS から直接参照しない ---- */
+  --ed-base-color-wine-700: #55161F;
+  --ed-base-color-wine-800: #3A0F15;
+  --ed-base-color-wine-900: #1A0508;
+  --ed-base-color-yellow-400: #FFD83E;
+  --ed-base-color-yellow-500: #F2C400;
+  --ed-base-color-cream-50: #FAFAF8;
+  --ed-base-color-cream-100: #F5F0EB;
+  --ed-base-color-cream-120: #F5EFE6;
+  --ed-base-color-cream-200: #EDE4D4;
+  --ed-base-color-cream-300: #E3D8C4;
+  --ed-base-color-ink-900: #1A1A1A;
+  --ed-base-color-ink-600: #4A4A4A;
+  --ed-base-color-umber-900: #1F1A1A;
+  --ed-base-color-umber-600: #6B5A57;
+  --ed-base-color-white: #FFFFFF;
+  --ed-base-color-black: #000000;
+  --ed-base-font-serif: 'Noto Serif JP', 'Hiragino Mincho ProN', 'Yu Mincho', 'YuMincho', serif;
+  --ed-base-font-sans: 'Zen Kaku Gothic New', 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'Yu Gothic', sans-serif;
+  --ed-base-font-mono: 'IBM Plex Mono', 'Zen Kaku Gothic New', ui-monospace, 'SF Mono', 'Menlo', 'Consolas', monospace;
+  --ed-base-font-condensed: 'Oswald', 'Helvetica Neue Condensed', 'Arial Narrow', 'Zen Kaku Gothic New', sans-serif;
+
+  /* ---- semantic: color ---- */
+  --ed-color-brand: var(--ed-base-color-wine-700);
+  --ed-color-brand-dark: var(--ed-base-color-wine-800);
+  --ed-color-brand-deep: var(--ed-base-color-wine-900);
+  --ed-color-cta: var(--ed-base-color-yellow-400);  /* themeable */
+  --ed-color-cta-hover: var(--ed-base-color-yellow-400);  /* themeable */
+  --ed-color-on-cta: var(--ed-base-color-wine-700);  /* themeable */
+  --ed-color-accent: var(--ed-base-color-yellow-400);  /* themeable */
+  --ed-color-surface-page: var(--ed-base-color-white);  /* themeable */
+  --ed-color-surface-light: var(--ed-base-color-white);
+  --ed-color-surface-alt: var(--ed-base-color-cream-100);  /* themeable */
+  --ed-color-surface-soft: var(--ed-base-color-cream-50);
+  --ed-color-surface-brand: var(--ed-base-color-wine-700);
+  --ed-color-surface-brand-dark: var(--ed-base-color-wine-800);
+  --ed-color-surface-brand-deep: var(--ed-base-color-wine-900);
+  --ed-color-text: var(--ed-base-color-ink-900);  /* themeable */
+  --ed-color-text-muted: var(--ed-base-color-ink-600);  /* themeable */
+  --ed-color-text-on-dark: var(--ed-base-color-white);  /* themeable */
+  --ed-color-text-on-dark-soft: rgba(255,255,255,0.85);  /* themeable */
+  --ed-color-text-on-dark-muted: rgba(255,255,255,0.65);  /* themeable */
+  --ed-color-line-on-light: rgba(85,22,31,0.14);
+  --ed-color-line-on-dark: rgba(255,255,255,0.12);  /* themeable */
+  --ed-color-fill-brand-1: rgba(85,22,31,0.06);
+  --ed-color-fill-brand-2: rgba(85,22,31,0.1);
+  --ed-color-fill-brand-3: rgba(85,22,31,0.14);
+  --ed-color-scrim-brand: rgba(85,22,31,0.5);
+  --ed-color-line-accent: rgba(255,216,62,0.32);
+  --ed-color-line-accent-strong: rgba(255,216,62,0.65);
+  --ed-color-fill-accent: rgba(255,216,62,0.07);
+  --ed-color-fill-on-dark: rgba(255,255,255,0.18);
+  --ed-color-scrim-1: rgba(26,5,8,0.12);
+  --ed-color-scrim-2: rgba(85,22,31,0.42);
+  --ed-color-scrim-3: rgba(26,5,8,0.97);
+  --ed-color-scrim-edge: rgba(26,5,8,0.7);
+  --ed-color-focus-on-light: var(--ed-base-color-wine-700);
+  --ed-color-focus-on-dark: var(--ed-base-color-yellow-400);
+  --ed-color-footer-band: rgba(0,0,0,0.25);
+
+  /* ---- semantic: font ---- */
+  --ed-font-heading: var(--ed-base-font-serif);
+  --ed-font-body: var(--ed-base-font-sans);
+  --ed-font-numeric: var(--ed-base-font-serif);
+  --ed-font-display-en: var(--ed-base-font-serif);  /* themeable */
+  --ed-font-mono: var(--ed-base-font-sans);  /* themeable */
+
+  /* ---- semantic: text（タイプスケール） ---- */
+  --ed-text-display-font-family: var(--ed-font-heading);
+  --ed-text-display-font-size: clamp(36px, 10vw, 44px);
+  --ed-text-display-font-weight: 700;
+  --ed-text-display-line-height: 1.25;
+  --ed-text-display-letter-spacing: 0.02em;
+  --ed-text-display-s-font-family: var(--ed-font-heading);
+  --ed-text-display-s-font-size: clamp(30px, 8.4vw, 38px);
+  --ed-text-display-s-font-weight: 700;
+  --ed-text-display-s-line-height: 1.25;
+  --ed-text-display-s-letter-spacing: 0.02em;
+  --ed-text-title-font-family: var(--ed-font-heading);
+  --ed-text-title-font-size: min(32px, 8.2vw);
+  --ed-text-title-font-weight: 700;
+  --ed-text-title-line-height: 1.5;
+  --ed-text-title-letter-spacing: 0em;
+  --ed-text-h2-font-family: var(--ed-font-heading);
+  --ed-text-h2-font-size: clamp(24px, 6.9vw, 27px);
+  --ed-text-h2-font-weight: 700;
+  --ed-text-h2-line-height: 1.4;
+  --ed-text-h2-letter-spacing: 0.02em;
+  --ed-text-h3-font-family: var(--ed-font-heading);
+  --ed-text-h3-font-size: 20px;
+  --ed-text-h3-font-weight: 700;
+  --ed-text-h3-line-height: 1.5;
+  --ed-text-h3-letter-spacing: 0em;
+  --ed-text-h4-font-family: var(--ed-font-heading);
+  --ed-text-h4-font-size: 18px;
+  --ed-text-h4-font-weight: 700;
+  --ed-text-h4-line-height: 1.5;
+  --ed-text-h4-letter-spacing: 0.02em;
+  --ed-text-body-l-font-family: var(--ed-font-body);
+  --ed-text-body-l-font-size: 16px;
+  --ed-text-body-l-font-weight: 400;
+  --ed-text-body-l-line-height: 1.9;
+  --ed-text-body-l-letter-spacing: 0em;
+  --ed-text-body-font-family: var(--ed-font-body);  /* themeable */
+  --ed-text-body-font-size: 15px;
+  --ed-text-body-font-weight: 400;
+  --ed-text-body-line-height: 1.8;
+  --ed-text-body-letter-spacing: 0em;
+  --ed-text-body-s-font-family: var(--ed-font-body);
+  --ed-text-body-s-font-size: 13px;
+  --ed-text-body-s-font-weight: 400;
+  --ed-text-body-s-line-height: 1.8;
+  --ed-text-body-s-letter-spacing: 0em;
+  --ed-text-caption-font-family: var(--ed-font-body);
+  --ed-text-caption-font-size: 11px;
+  --ed-text-caption-font-weight: 400;
+  --ed-text-caption-line-height: 1.6;
+  --ed-text-caption-letter-spacing: 0em;
+  --ed-text-label-font-family: var(--ed-font-body);
+  --ed-text-label-font-size: 11px;
+  --ed-text-label-font-weight: 700;
+  --ed-text-label-line-height: 1.6;
+  --ed-text-label-letter-spacing: 0.12em;
+  --ed-text-num-l-font-family: var(--ed-font-numeric);
+  --ed-text-num-l-font-size: 30px;
+  --ed-text-num-l-font-weight: 700;
+  --ed-text-num-l-line-height: 1.1;
+  --ed-text-num-l-letter-spacing: 0em;
+  --ed-text-num-m-font-family: var(--ed-font-numeric);
+  --ed-text-num-m-font-size: 26px;
+  --ed-text-num-m-font-weight: 700;
+  --ed-text-num-m-line-height: 1.1;
+  --ed-text-num-m-letter-spacing: 0em;
+
+  /* ---- semantic: space ---- */
+  --ed-space-1: 4px;
+  --ed-space-2: 8px;
+  --ed-space-3: 12px;
+  --ed-space-4: 16px;
+  --ed-space-5: 20px;
+  --ed-space-6: 24px;
+  --ed-space-7: 32px;
+  --ed-space-8: 40px;
+  --ed-space-9: 48px;
+  --ed-space-10: 56px;
+  --ed-space-11: 72px;
+  --ed-space-12: 96px;
+  --ed-space-gutter: var(--ed-space-5);
+  --ed-space-section-s: var(--ed-space-9);
+  --ed-space-section-m: var(--ed-space-10);
+  --ed-space-section-l: var(--ed-space-12);
+  --ed-space-head-gap: var(--ed-space-7);
+
+  /* ---- semantic: radius ---- */
+  --ed-radius-s: 8px;
+  --ed-radius-m: 12px;
+  --ed-radius-l: 16px;
+  --ed-radius-xl: 24px;
+  --ed-radius-pill: 9999px;
+
+  /* ---- semantic: shadow ---- */
+  --ed-shadow-card: 0px 2px 12px rgba(26,5,8,0.06);
+  --ed-shadow-float: 0px 24px 50px -30px rgba(26,5,8,0.7);
+  --ed-shadow-sticky: -5px 5px 18px rgba(26,5,8,0.3);
+  --ed-shadow-bubble: 0px 8px 24px rgba(26,5,8,0.16);
+  --ed-shadow-cta-glow: 0px 6px 24px rgba(255,216,62,0.35);
+  --ed-shadow-cta-glow-hover: 0px 10px 32px rgba(255,216,62,0.45);
+  --ed-shadow-cta-ink: inset 0px 0px 0px 1.5px rgba(85,22,31,0.25), 0px 12px 30px -14px rgba(26,5,8,0.55);
+  --ed-shadow-cta-ink-hover: 0px 14px 28px -12px rgba(26,5,8,0.55);
+
+  /* ---- semantic: motion ---- */
+  --ed-motion-ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ed-motion-ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --ed-motion-duration-fast: 250ms;
+  --ed-motion-duration-mid: 350ms;
+  --ed-motion-duration-reveal: 650ms;
+  --ed-motion-reveal-distance: 28px;
+
+  /* ---- semantic: layout ---- */
+  --ed-layout-sp-max-width: 430px;  /* themeable */
+  --ed-layout-content-max: 720px;
+  --ed-layout-pc-max: 1120px;
+  --ed-layout-bp-pc: 768px;
+
+  /* ---- component: button ---- */
+  --ed-button-primary-bg: var(--ed-color-cta);
+  --ed-button-primary-bg-hover: var(--ed-color-cta-hover);
+  --ed-button-primary-fg: var(--ed-color-on-cta);
+  --ed-button-primary-radius: var(--ed-radius-pill);
+  --ed-button-primary-shadow: var(--ed-shadow-cta-glow);  /* themeable */
+  --ed-button-primary-shadow-hover: var(--ed-shadow-cta-glow-hover);  /* themeable */
+  --ed-button-primary-text-font-family: var(--ed-font-body);  /* themeable */
+  --ed-button-primary-text-font-size: 19px;
+  --ed-button-primary-text-font-weight: 900;
+  --ed-button-primary-text-line-height: 1.1;
+  --ed-button-primary-text-letter-spacing: 0em;
+  --ed-button-primary-sub-text-font-family: var(--ed-font-body);
+  --ed-button-primary-sub-text-font-size: 11px;
+  --ed-button-primary-sub-text-font-weight: 700;
+  --ed-button-primary-sub-text-line-height: 1.6;
+  --ed-button-primary-sub-text-letter-spacing: 0em;
+  --ed-button-primary-sub-opacity: 0.75;
+  --ed-button-primary-padding-y: 18px;
+  --ed-button-primary-padding-x: var(--ed-space-7);
+  --ed-button-primary-min-height: var(--ed-space-10);
+  --ed-button-primary-lift: 3px;
+
+  /* ---- component: sticky-cta ---- */
+  --ed-sticky-cta-bg: var(--ed-color-cta);
+  --ed-sticky-cta-fg: var(--ed-color-on-cta);
+  --ed-sticky-cta-radius: var(--ed-radius-m);
+  --ed-sticky-cta-shadow: var(--ed-shadow-sticky);
+  --ed-sticky-cta-padding-y: 18px;
+  --ed-sticky-cta-padding-x: 10px;
+  --ed-sticky-cta-main-size: 15px;
+  --ed-sticky-cta-sub-size: 11px;
+
+  /* ---- component: faq ---- */
+  --ed-faq-line: var(--ed-color-line-on-light);
+  --ed-faq-question-size: 15px;
+  --ed-faq-question-weight: 500;
+  --ed-faq-answer-size: 14px;
+  --ed-faq-answer-line: 1.8;
+  --ed-faq-padding-y: var(--ed-space-5);
+  --ed-faq-icon-size: var(--ed-space-5);
+  --ed-faq-icon-color: var(--ed-color-brand);
+  --ed-faq-duration: var(--ed-motion-duration-mid);
+
+  /* ---- component: footer ---- */
+  --ed-footer-bg-start: var(--ed-color-brand);
+  --ed-footer-bg-end: var(--ed-color-brand-dark);
+  --ed-footer-band: var(--ed-color-footer-band);
+  --ed-footer-brand-size: 19.2px;
+  --ed-footer-tagline-size: 13px;
+  --ed-footer-tagline-color: var(--ed-color-accent);
+  --ed-footer-label-tracking: 0.22em;
+  --ed-footer-list-size: 12px;
+  --ed-footer-social-icon: 26px;
+  --ed-footer-social-hit: 44px;
+
+  /* ---- component: final-cta ---- */
+  --ed-final-cta-frame-inset: var(--ed-space-4);
+  --ed-final-cta-frame-line: var(--ed-color-line-accent);
+  --ed-final-cta-corner-size: 26px;
+  --ed-final-cta-corner-width: 2px;
+  --ed-final-cta-corner-color: var(--ed-color-accent);
+
+  /* ---- component: section-head ---- */
+  --ed-section-head-gap: var(--ed-space-head-gap);
+  --ed-section-head-color-on-light: var(--ed-color-brand);
+  --ed-section-head-color-on-dark: var(--ed-color-accent);  /* themeable */
+
+  /* ---- component: card ---- */
+  --ed-card-radius: var(--ed-radius-xl);
+  --ed-card-tile-radius: var(--ed-radius-m);
+  --ed-card-shadow: var(--ed-shadow-card);
+  --ed-card-padding-y: var(--ed-space-6);
+  --ed-card-padding-x: var(--ed-space-5);
+  --ed-card-accent-bar: 3px;
+
+  /* ---- component: badge ---- */
+  --ed-badge-text-font-family: var(--ed-text-label-font-family);
+  --ed-badge-text-font-size: var(--ed-text-label-font-size);
+  --ed-badge-text-font-weight: var(--ed-text-label-font-weight);
+  --ed-badge-text-line-height: var(--ed-text-label-line-height);
+  --ed-badge-text-letter-spacing: var(--ed-text-label-letter-spacing);
+  --ed-badge-bg: var(--ed-color-brand);
+  --ed-badge-fg: var(--ed-color-text-on-dark);
+  --ed-badge-soft-bg: var(--ed-color-fill-brand-2);
+  --ed-badge-soft-fg: var(--ed-color-brand);
+  --ed-badge-on-dark-bg: var(--ed-color-fill-on-dark);
+  --ed-badge-on-dark-fg: var(--ed-color-text-on-dark);
+
+  /* ---- component: stat ---- */
+  --ed-stat-text-font-family: var(--ed-text-num-l-font-family);
+  --ed-stat-text-font-size: var(--ed-text-num-l-font-size);
+  --ed-stat-text-font-weight: var(--ed-text-num-l-font-weight);
+  --ed-stat-text-line-height: var(--ed-text-num-l-line-height);
+  --ed-stat-text-letter-spacing: var(--ed-text-num-l-letter-spacing);
+  --ed-stat-unit-scale: 0.53;
+  --ed-stat-color-on-light: var(--ed-color-brand);
+  --ed-stat-color-on-dark: var(--ed-color-accent);
+  --ed-stat-label-font-family: var(--ed-text-caption-font-family);
+  --ed-stat-label-font-size: var(--ed-text-caption-font-size);
+  --ed-stat-label-font-weight: var(--ed-text-caption-font-weight);
+  --ed-stat-label-line-height: var(--ed-text-caption-line-height);
+  --ed-stat-label-letter-spacing: var(--ed-text-caption-letter-spacing);
+
+  /* ---- component: focus ---- */
+  --ed-focus-width: 2px;
+  --ed-focus-offset: 3px;
+  --ed-focus-on-light: var(--ed-color-focus-on-light);
+  --ed-focus-on-dark: var(--ed-color-focus-on-dark);
+
+  /* ---- component: bubble ---- */
+  --ed-bubble-radius: var(--ed-radius-l);
+  --ed-bubble-bg: var(--ed-color-surface-alt);
+  --ed-bubble-fg: var(--ed-color-brand-dark);
+  --ed-bubble-shadow: var(--ed-shadow-bubble);
+  --ed-bubble-padding-y: 9px;
+  --ed-bubble-padding-x: 14px;
+}
+
+/* PC（768px 以上）の値。SP の値は 1 行も変えない（responsive.md 鉄則 1） */
+@media (min-width: 768px) {
+  :root {
+    --ed-text-display-font-size: 60px;
+    --ed-text-display-s-font-size: 52px;
+    --ed-text-title-font-size: 44px;
+    --ed-text-h2-font-size: 36px;
+    --ed-text-h3-font-size: 22px;
+    --ed-text-h4-font-size: 20px;
+    --ed-text-body-l-font-size: 17px;
+    --ed-text-body-s-font-size: 15px;
+    --ed-text-caption-font-size: 12px;
+    --ed-text-label-font-size: 12px;
+    --ed-text-num-l-font-size: 42px;
+    --ed-text-num-m-font-size: 34px;
+    --ed-space-gutter: max(32px, calc((100vw - 720px) / 2));
+    --ed-space-section-s: 56px;
+    --ed-space-section-m: 72px;
+    --ed-space-section-l: 104px;
+    --ed-space-head-gap: 40px;
+    --ed-button-primary-text-font-size: 21px;
+    --ed-button-primary-sub-text-font-size: 12px;
+    --ed-sticky-cta-radius: 16px;
+    --ed-sticky-cta-padding-y: 30px;
+    --ed-sticky-cta-padding-x: 16px;
+    --ed-sticky-cta-main-size: 23px;
+    --ed-sticky-cta-sub-size: 13px;
+    --ed-faq-question-size: 20px;
+    --ed-faq-answer-size: 17px;
+    --ed-faq-padding-y: 28px;
+    --ed-faq-icon-size: 26px;
+    --ed-footer-brand-size: 25.6px;
+    --ed-footer-tagline-size: 16px;
+    --ed-footer-list-size: 14.4px;
+    --ed-footer-social-icon: 32px;
+  }
+}
+
+/* 動きを止める環境では距離と時間を 0 に。各部品の個別 PRM 対応はこれに加えて書く */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --ed-motion-duration-fast: 0ms;
+    --ed-motion-duration-mid: 0ms;
+    --ed-motion-duration-reveal: 0ms;
+    --ed-motion-reveal-distance: 0px;
+  }
+}

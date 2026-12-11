@@ -1,0 +1,119 @@
+/* css/form.css — 説明会申込フォーム（apply/）と申込完了ページ（thanks/）だけの規則（ds-edfuture@0.2.1）。
+   値は var(--ed-*) か、ここで定義する --lp-* だけ。色の直書きは scripts/check_tokens.py が落とす。
+   PC 用は末尾の @media (min-width: 768px) の中だけ。 */
+:root {
+  --lp-form-max: 640px;                              /* PC でもフォームは1列・640px（読みやすさと Google フォームの幅に合わせる） */
+  --lp-input-border: var(--ed-color-text-muted);     /* 入力欄の枠は白地で 3:1 以上（WCAG 1.4.11）。罫の色（line-on-light）では薄すぎる */
+  --lp-error: var(--ed-color-brand);                 /* 誤りはえんじ（DS に赤は無い）。色だけに頼らず文言と左の線でも示す */
+  --lp-choice-size: 20px;
+  --lp-input-font-size: 16px;                        /* 16px 未満だと iOS が入力時に画面を拡大する */
+}
+
+.fpage { background: var(--ed-color-surface-alt); }
+
+/* ---------- 上のバー・下のフッター ---------- */
+.fbar { padding: var(--ed-space-3) 0; }
+.fbar__brand { display: flex; align-items: center; gap: var(--ed-space-2); min-height: 44px; text-decoration: none; font-family: var(--ed-font-heading); font-weight: 700; font-size: var(--ed-text-body-s-font-size); }
+.fbar__brand img { width: 32px; height: 32px; }
+.ffoot { padding: var(--ed-space-6) 0; font-size: var(--ed-text-caption-font-size); line-height: var(--ed-text-caption-line-height); }
+.ffoot p + p { margin-top: var(--ed-space-2); }
+.flink { color: inherit; text-decoration: underline; text-underline-offset: 3px; overflow-wrap: anywhere; }
+
+/* ---------- 本体 ---------- */
+.fmain { padding: var(--ed-space-5) 0 var(--ed-space-9); }
+.fform { display: flex; flex-direction: column; gap: var(--ed-space-3); }
+.fcard {
+  margin: 0;
+  min-width: 0;
+  padding: var(--ed-space-5) var(--ed-space-4);
+  border: 0;
+  border-radius: var(--ed-radius-m);
+  background: var(--ed-color-surface-light);
+  box-shadow: var(--ed-card-shadow);
+}
+.fcard--intro { overflow: hidden; padding-top: 0; font-size: var(--ed-text-body-s-font-size); line-height: 1.75; }
+.fcard--intro > * + * { margin-top: var(--ed-space-2); }
+.fcard__banner { display: block; width: calc(100% + 2 * var(--ed-space-4)); max-width: none; height: auto; aspect-ratio: 5 / 2; object-fit: cover; object-position: center 40%; margin: 0 calc(-1 * var(--ed-space-4)) var(--ed-space-4); }
+.fcard--section { background: var(--ed-color-surface-soft); box-shadow: none; }
+.fcard__title { font-family: var(--ed-font-heading); margin-bottom: var(--ed-space-3); }
+.fcard--intro .fcard__title { margin-bottom: 0; }
+.fintro__h { margin-top: var(--ed-space-3); }
+.fdates { margin-top: var(--ed-space-1); padding-left: var(--ed-space-5); list-style: disc; }
+.fnotes { display: flex; flex-direction: column; gap: var(--ed-space-1); }
+.fnotes li { padding-left: 1em; text-indent: -1em; }
+.fnotes li::before { content: '・'; }
+.frequired-note { color: var(--ed-color-text-muted); }
+.freq { color: var(--lp-error); margin-left: var(--ed-space-1); }
+.falert { border-left: 4px solid var(--lp-error); }
+
+/* ---------- 1問の箱 ---------- */
+.fq__label { display: block; padding: 0; font-weight: 700; line-height: 1.6; }
+/* fieldset の legend はブラウザの既定で枠の上に乗る。float で箱の中に入れ、次の要素で回り込みを切る */
+legend.fq__label { float: left; width: 100%; }
+legend.fq__label + * { clear: both; }
+.fq__label--strong { font-weight: 900; }
+.fq__help { margin-top: var(--ed-space-2); font-size: var(--ed-text-body-s-font-size); line-height: 1.7; color: var(--ed-color-text-muted); }
+.fq__error { margin-top: var(--ed-space-2); color: var(--lp-error); font-weight: 700; font-size: var(--ed-text-body-s-font-size); }
+.fq__error:empty { display: none; }
+.fq__error::before { content: '！ '; }
+.fq.is-error { box-shadow: inset 4px 0 0 var(--lp-error), var(--ed-card-shadow); }
+
+.finput, .fselect, .ftextarea {
+  display: block;
+  width: 100%;
+  margin-top: var(--ed-space-3);
+  min-height: 48px;
+  padding: var(--ed-space-2) var(--ed-space-3);
+  border: 1px solid var(--lp-input-border);
+  border-radius: var(--ed-radius-s);
+  background: var(--ed-color-surface-light);
+  color: var(--ed-color-text);
+  font: inherit;
+  font-size: var(--lp-input-font-size);
+}
+.ftextarea { resize: vertical; min-height: 120px; line-height: 1.7; }
+.fq.is-error .finput, .fq.is-error .fselect, .fq.is-error .ftextarea { border-color: var(--lp-error); border-width: 2px; }
+
+/* ---------- 選択肢（ラジオ・チェック） ---------- */
+.fchoices { display: flex; flex-direction: column; margin-top: var(--ed-space-2); }
+.fchoice { display: flex; align-items: center; gap: var(--ed-space-3); min-height: 44px; padding: var(--ed-space-1) 0; cursor: pointer; line-height: 1.5; }
+.fchoice input[type="radio"], .fchoice input[type="checkbox"] { flex: none; width: var(--lp-choice-size); height: var(--lp-choice-size); margin: 0; accent-color: var(--ed-color-brand); }
+.fchoice--other { flex-wrap: wrap; }
+.fchoice--other > span { flex: none; }
+.finput--other { flex: 1 1 140px; width: auto; margin-top: 0; min-height: 40px; }
+
+/* ---------- 送信 ---------- */
+.fsubmit { padding-top: var(--ed-space-4); display: flex; flex-direction: column; gap: var(--ed-space-4); }
+.fsubmit__email { padding: var(--ed-space-3) var(--ed-space-4); border-radius: var(--ed-radius-s); background: var(--ed-color-surface-light); font-size: var(--ed-text-body-s-font-size); overflow-wrap: anywhere; }
+.fsubmit__status { min-height: 1.5em; font-size: var(--ed-text-body-s-font-size); color: var(--ed-color-text); text-align: center; }
+.btn:disabled, .btn.is-disabled { cursor: default; opacity: 0.55; transform: none; box-shadow: none; }
+
+/* ボット除け: 画面外へ（display:none だと入力しないボットもいるので見た目だけ外す） */
+.fhoney { position: absolute; left: -10000px; top: auto; width: 1px; height: 1px; overflow: hidden; }
+
+/* ---------- 完了ページ ---------- */
+.tdone__session { margin-top: var(--ed-space-4); padding: var(--ed-space-3) var(--ed-space-4); border-radius: var(--ed-radius-s); background: var(--ed-color-surface-soft); }
+.tdone__session dt { font-size: var(--ed-text-body-s-font-size); color: var(--ed-color-text-muted); }
+.tdone__session dd { margin: var(--ed-space-1) 0 0; font-weight: 700; }
+.tdone__session + p { margin-top: var(--ed-space-4); }
+.tdone__dup { margin-top: var(--ed-space-3); padding-left: var(--ed-space-3); border-left: 4px solid var(--lp-error); }
+.tline .cta-block { margin-top: var(--ed-space-4); }
+.tshare { padding: var(--ed-space-3) var(--ed-space-4); text-align: center; }
+.tshare__h { font-size: var(--ed-text-body-s-font-size); font-weight: 700; color: var(--ed-color-text-muted); }
+.tshare__row { display: flex; justify-content: center; gap: var(--ed-space-5); margin-top: var(--ed-space-1); }
+.tshare__btn { display: inline-flex; align-items: center; min-height: 44px; padding: 0 var(--ed-space-2); color: var(--ed-color-text); font-size: var(--ed-text-body-s-font-size); text-decoration: underline; text-underline-offset: 3px; }
+.tshare__status { min-height: 1.5em; font-size: var(--ed-text-caption-font-size); color: var(--ed-color-text-muted); overflow-wrap: anywhere; }
+.tdone__contact { font-size: var(--ed-text-body-s-font-size); color: var(--ed-color-text-muted); overflow-wrap: anywhere; }
+
+@media (min-width: 768px) {
+  .fbar__brand, .fform, .ffoot .wrap { max-width: calc(var(--lp-form-max) + 2 * var(--ed-space-gutter)); margin-left: auto; margin-right: auto; }
+  .fcard { padding: var(--ed-space-6); }
+  .fcard--intro { padding-top: 0; padding-bottom: var(--ed-space-5); }
+  .fcard--intro .fcard__banner { aspect-ratio: 3 / 1; margin-bottom: var(--ed-space-3); }
+  .fcard--intro .fcard__title { font-size: var(--ed-text-h4-font-size); }
+  .fmain { padding-top: var(--ed-space-4); }
+  /* PC は日程を横に並べて縦を詰める（1280×800 で説明が1画面に収まるように） */
+  .fdates { display: flex; flex-wrap: wrap; gap: var(--ed-space-1) var(--ed-space-4); padding-left: 0; list-style: none; }
+  .fdates li::before { content: '・'; }
+  .fcard__banner { width: calc(100% + 2 * var(--ed-space-6)); margin: 0 calc(-1 * var(--ed-space-6)) var(--ed-space-4); }
+}

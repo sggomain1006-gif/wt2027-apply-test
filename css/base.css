@@ -1,0 +1,164 @@
+/* ==========================================================================
+   starter/css/base.css — ds-edfuture@0.2.1
+   リセット・版面・地（data-surface）・書体クラス・出現・フォーカス。
+   値は全部 var(--ed-*)。新しい値が要るときは --lp-* に置く（--ed-* を増やさない）。
+   PC 用は末尾の @media (min-width: 768px) の中だけに書く（SP の行は 1 行も触らない）。
+   読み込み順: tokens.css → themes/{lp}.css → base.css → components.css
+   ========================================================================== */
+
+/* ---------- リセット ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+html {
+  -webkit-text-size-adjust: 100%;
+  background: var(--ed-color-surface-page);
+}
+body {
+  margin: 0 auto;
+  max-width: var(--ed-layout-sp-max-width);
+  overflow-x: hidden;
+  background: var(--ed-color-surface-page);
+  color: var(--ed-color-text);
+  font-family: var(--ed-text-body-font-family);
+  font-size: var(--ed-text-body-font-size);
+  font-weight: var(--ed-text-body-font-weight);
+  line-height: var(--ed-text-body-line-height);
+  letter-spacing: var(--ed-text-body-letter-spacing);
+  line-break: strict;
+  overflow-wrap: break-word;
+  -webkit-font-smoothing: antialiased;
+}
+/* overflow-x:hidden は body をスクロールコンテナにして position:sticky を殺す。clip なら殺さない。
+   ★body の規則より後ろに置く（前に置くと同詳細度で負けて一度も効かない） */
+@supports (overflow-x: clip) { html, body { overflow-x: clip; } }
+img, svg, video { display: block; max-width: 100%; }
+img, video { height: auto; }
+h1, h2, h3, h4 { margin: 0; }
+p, ul, ol, dl, dd, figure, blockquote { margin: 0; }
+ul, ol { padding: 0; list-style: none; }
+a { color: inherit; }
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+b, strong { font-weight: 700; }
+.sr-only { position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+
+/* ---------- フォーカス（Fixed・変えない） ---------- */
+:focus-visible {
+  outline: var(--ed-focus-width) solid var(--ed-focus-on-light);
+  outline-offset: var(--ed-focus-offset);
+}
+[data-surface="brand"] :focus-visible,
+[data-surface="brand-dark"] :focus-visible,
+[data-surface="brand-deep"] :focus-visible,
+[data-surface="photo"] :focus-visible { outline-color: var(--ed-focus-on-dark); }
+
+/* ---------- 地（data-surface）＝文字色・見出し色・罫の色の唯一の決め手 ----------
+   節の地は 7 種から選び、文字・見出し・罫・数字の色はここから配る。
+   固定バーやマスコットが「今どの地の上か」を知りたいときも、この属性を読む（色の表を二重に持たない） */
+[data-surface="light"], [data-surface="alt"], [data-surface="soft"] {
+  color: var(--ed-color-text);
+  --lp-fg: var(--ed-color-text);
+  --lp-fg-muted: var(--ed-color-text-muted);
+  --lp-heading: var(--ed-section-head-color-on-light);
+  --lp-line: var(--ed-color-line-on-light);
+  --lp-stat: var(--ed-stat-color-on-light);
+  --lp-badge-bg: var(--ed-badge-bg);            /* 塗りピル: えんじ地・白字 */
+  --lp-badge-fg: var(--ed-badge-fg);
+  --lp-badge-soft-bg: var(--ed-badge-soft-bg);  /* 薄塗りピル: えんじ 10%・えんじ字 */
+  --lp-badge-soft-fg: var(--ed-badge-soft-fg);
+}
+[data-surface="light"] { background: var(--ed-color-surface-light); }
+[data-surface="alt"]   { background: var(--ed-color-surface-alt); }
+[data-surface="soft"]  { background: var(--ed-color-surface-soft); }
+[data-surface="brand"], [data-surface="brand-dark"], [data-surface="brand-deep"], [data-surface="photo"] {
+  color: var(--ed-color-text-on-dark-soft);
+  --lp-fg: var(--ed-color-text-on-dark);
+  --lp-fg-muted: var(--ed-color-text-on-dark-muted);
+  --lp-heading: var(--ed-section-head-color-on-dark);
+  --lp-line: var(--ed-color-line-on-dark);
+  --lp-stat: var(--ed-stat-color-on-dark);
+  /* 暗地では塗り・薄塗りとも「白 18% の面＋白字」に切り替える（えんじ地にえんじのピルは見えない。受け入れテスト 2 で発生） */
+  --lp-badge-bg: var(--ed-badge-on-dark-bg);
+  --lp-badge-fg: var(--ed-badge-on-dark-fg);
+  --lp-badge-soft-bg: var(--ed-badge-on-dark-bg);
+  --lp-badge-soft-fg: var(--ed-badge-on-dark-fg);
+}
+[data-surface="brand"]      { background: var(--ed-color-surface-brand); }
+[data-surface="brand-dark"] { background: var(--ed-color-surface-brand-dark); }
+[data-surface="brand-deep"] { background: var(--ed-color-surface-brand-deep); }
+[data-surface="photo"]      { background: var(--ed-color-surface-brand-deep); color: var(--ed-color-text-on-dark); --lp-heading: var(--ed-color-text-on-dark); }
+
+/* ---------- 版面 ----------
+   .wrap  = 左右ガターだけ（SP 20px・PC は中央 720px 桁になる値）。節の直下の箱に付ける
+   .prose = 長文の 1 カラム（720px 中央）。ガターを内蔵するので **.wrap の代わりに**付ける（.wrap と同じ階層・同じ役割）
+   入れ子の規則: 「.wrap の中に .prose」「.prose の中に .wrap」はどちらも不要。万一入れ子にしても下のガードで二重ガターにならない
+   （受け入れテストで .prose の中に .wrap を入れ、PC の本文が 720−560＝160px に潰れた）。.steps / .stack / .faq は .wrap か .prose の**中**に置く */
+.wrap { padding-left: var(--ed-space-gutter); padding-right: var(--ed-space-gutter); }
+.prose { max-width: calc(var(--ed-layout-content-max) + 2 * var(--ed-space-gutter)); margin-left: auto; margin-right: auto; padding-left: var(--ed-space-gutter); padding-right: var(--ed-space-gutter); }
+.prose .wrap, .wrap .prose, .prose .prose, .wrap .wrap { padding-left: 0; padding-right: 0; }   /* 入れ子のガードリング（二重ガターを殺す） */
+.wrap .prose { max-width: var(--ed-layout-content-max); }
+.s { position: relative; padding-top: var(--ed-space-section-m); padding-bottom: var(--ed-space-section-m); }
+.s--pad-s { padding-top: var(--ed-space-section-s); padding-bottom: var(--ed-space-section-s); }
+.s--pad-l { padding-top: var(--ed-space-section-l); padding-bottom: var(--ed-space-section-l); }
+.s--flush { padding-top: 0; padding-bottom: 0; }
+.s__head { text-align: center; margin-bottom: var(--ed-section-head-gap); }
+.s__head > * + * { margin-top: var(--ed-space-3); }
+.s__head .t-h2 { color: var(--lp-heading); text-wrap: balance; }
+.s__head .s__sub { color: var(--lp-fg-muted); }
+.stack > * + * { margin-top: var(--ed-space-4); }
+.stack--l > * + * { margin-top: var(--ed-space-6); }
+.center { text-align: center; }
+.nb { white-space: nowrap; }
+
+/* ---------- 書体クラス（タイプスケール 12 役割） ----------
+   明朝＝見出し・数字・引用・語り／ゴシック＝本文・ラベル。ウェイトは 400/500/700/900 以外を書かない */
+.t-display { font-family: var(--ed-text-display-font-family); font-size: var(--ed-text-display-font-size); font-weight: var(--ed-text-display-font-weight); line-height: var(--ed-text-display-line-height); letter-spacing: var(--ed-text-display-letter-spacing); text-wrap: balance; }
+.t-title   { font-family: var(--ed-text-title-font-family);   font-size: var(--ed-text-title-font-size);   font-weight: var(--ed-text-title-font-weight);   line-height: var(--ed-text-title-line-height);   letter-spacing: var(--ed-text-title-letter-spacing); text-wrap: balance; }
+.t-h2      { font-family: var(--ed-text-h2-font-family);      font-size: var(--ed-text-h2-font-size);      font-weight: var(--ed-text-h2-font-weight);      line-height: var(--ed-text-h2-line-height);      letter-spacing: var(--ed-text-h2-letter-spacing); }
+.t-h3      { font-family: var(--ed-text-h3-font-family);      font-size: var(--ed-text-h3-font-size);      font-weight: var(--ed-text-h3-font-weight);      line-height: var(--ed-text-h3-line-height);      letter-spacing: var(--ed-text-h3-letter-spacing); }
+.t-h4      { font-family: var(--ed-text-h4-font-family);      font-size: var(--ed-text-h4-font-size);      font-weight: var(--ed-text-h4-font-weight);      line-height: var(--ed-text-h4-line-height);      letter-spacing: var(--ed-text-h4-letter-spacing); }
+.t-body-l  { font-family: var(--ed-text-body-l-font-family);  font-size: var(--ed-text-body-l-font-size);  font-weight: var(--ed-text-body-l-font-weight);  line-height: var(--ed-text-body-l-line-height);  letter-spacing: var(--ed-text-body-l-letter-spacing); }
+.t-body    { font-family: var(--ed-text-body-font-family);    font-size: var(--ed-text-body-font-size);    font-weight: var(--ed-text-body-font-weight);    line-height: var(--ed-text-body-line-height);    letter-spacing: var(--ed-text-body-letter-spacing); }
+.t-body-s  { font-family: var(--ed-text-body-s-font-family);  font-size: var(--ed-text-body-s-font-size);  font-weight: var(--ed-text-body-s-font-weight);  line-height: var(--ed-text-body-s-line-height);  letter-spacing: var(--ed-text-body-s-letter-spacing); }
+.t-caption { font-family: var(--ed-text-caption-font-family); font-size: var(--ed-text-caption-font-size); font-weight: var(--ed-text-caption-font-weight); line-height: var(--ed-text-caption-line-height); letter-spacing: var(--ed-text-caption-letter-spacing); }
+.t-label   { font-family: var(--ed-text-label-font-family);   font-size: var(--ed-text-label-font-size);   font-weight: var(--ed-text-label-font-weight);   line-height: var(--ed-text-label-line-height);   letter-spacing: var(--ed-text-label-letter-spacing); }
+.t-num-l   { font-family: var(--ed-text-num-l-font-family);   font-size: var(--ed-text-num-l-font-size);   font-weight: var(--ed-text-num-l-font-weight);   line-height: var(--ed-text-num-l-line-height);   letter-spacing: var(--ed-text-num-l-letter-spacing); }
+.t-num-m   { font-family: var(--ed-text-num-m-font-family);   font-size: var(--ed-text-num-m-font-size);   font-weight: var(--ed-text-num-m-font-weight);   line-height: var(--ed-text-num-m-line-height);   letter-spacing: var(--ed-text-num-m-letter-spacing); }
+/* 9〜10 字の行が要る H1 用（375px で 1 行 10 字まで）。既定の .t-display は 1 行 8 字が上限 */
+.t-display--s { font-size: var(--ed-text-display-s-font-size); }
+.t-muted { color: var(--lp-fg-muted, var(--ed-color-text-muted)); }
+
+/* ---------- 和文の改行 ----------
+   見出し: .nb で折返し位置を決める（1 行 8 字・2 行まで）。リード・本文: 文節で折る（対応ブラウザだけ）。
+   word-break:auto-phrase は Chrome/Edge 119+ の和文だけ。Safari/Firefox は無視して従来どおり折る＝害はない。
+   text-wrap:pretty は最終行の 1 語落ちを避ける（Chrome 117+）。.nb（白抜きなし）は時点表記「（2025年度）」等に */
+@supports (word-break: auto-phrase) {
+  .fv__lead, .t-body-l, .s__sub, .card__title, .t-h3, .t-h4, .cta-block__note { word-break: auto-phrase; }
+}
+.fv__lead, .t-body-l, .s__sub, .card > p, .cta-block__note { text-wrap: pretty; }
+.num { font-variant-numeric: tabular-nums; font-feature-settings: 'tnum' 1; }
+/* 欧文の飾りラベル層。font-family 宣言だけでは和文ページに効かないので、英字だけの要素にクラスで当てる（lang="en" も付ける） */
+.en-display { font-family: var(--ed-font-display-en); }
+.mono { font-family: var(--ed-font-mono); letter-spacing: 0.12em; text-transform: uppercase; }
+
+/* ---------- 出現（data-reveal） ----------
+   JS が .is-in を付ける。JS 無効（html.no-js）と prefers-reduced-motion では最初から表示 */
+[data-reveal] {
+  opacity: 0;
+  transform: translateY(var(--ed-motion-reveal-distance));
+  transition: opacity var(--ed-motion-duration-reveal) var(--ed-motion-ease-out),
+              transform var(--ed-motion-duration-reveal) var(--ed-motion-ease-out);
+}
+[data-reveal].is-in, .no-js [data-reveal] { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) {
+  [data-reveal] { opacity: 1; transform: none; transition: none; }
+}
+
+/* ========================================================================== */
+/* PC（768px 以上）。SP の規則はここでしか上書きしない（responsive.md 鉄則 1） */
+/* ========================================================================== */
+@media (min-width: 768px) {
+  html { background: var(--ed-color-brand-deep); }   /* kifu desktop.css:10 と同じ。全幅の背景が白く抜けない */
+  body { max-width: none; }
+  /* 並べて比較する価値のある要素だけ 2 カラムに（物語・長文は 1 カラム中央のまま） */
+  .pc-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 0 var(--ed-space-9); max-width: var(--ed-layout-pc-max); margin-left: auto; margin-right: auto; align-items: start; }
+  .pc-cols-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--ed-space-6); }
+}

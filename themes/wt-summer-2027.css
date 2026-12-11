@@ -1,0 +1,45 @@
+/* themes/wt-summer-2027.css — ワールド寺子屋 夏2027。LP 本体のデザインが決まるまで world-2026 と同じ値（ds-edfuture@0.2.1 themes/world-2026.css の写し・2026-12-10） */
+:root {
+  /* CV 色は kifu と同じ黄。hover だけ少し濃くする（base.css:17 --yellow-2） */
+  --ed-color-cta-hover: var(--ed-base-color-yellow-500);
+  /* ボタン文字は濃えんじ（base.css:10 --wine-2。黄の上で 12.03:1） */
+  --ed-color-on-cta:    var(--ed-base-color-wine-800);
+
+  /* 地は暗基調（html/body #1A0508）。明るい節は surface-light / surface-alt を使う */
+  --ed-color-surface-page: var(--ed-base-color-wine-900);
+  --ed-color-surface-alt:  var(--ed-base-color-cream-120);  /* --cream #F5EFE6（マスコットの既定色と同系） */
+
+  /* 文字は赤みのある黒と灰（base.css:18-19） */
+  --ed-color-text:       var(--ed-base-color-umber-900);  /* --text #1F1A1A */
+  --ed-color-text-muted: var(--ed-base-color-umber-600);  /* --text-2 #6B5A57・クリーム上 5.70:1 */
+
+  /* 暗地の文字はクリームベース（base.css:25 --on-dark rgba(245,239,230,.80)） */
+  --ed-color-text-on-dark:       var(--ed-base-color-cream-120);
+  --ed-color-text-on-dark-soft:  rgba(245,239,230,0.80);   /* --on-dark。wine-700 上 8.20:1 */
+  --ed-color-text-on-dark-muted: rgba(245,239,230,0.65);   /* WT .62/.66 を統合。wine-700 上 5.9:1 */
+  --ed-color-line-on-dark:       rgba(245,239,230,0.18);   /* --line-cream */
+
+  /* 暗地の H2 は黄でなくクリーム（.h2--cream） */
+  --ed-section-head-color-on-dark: var(--ed-color-text-on-dark);
+
+  /* 本文 16px / 1.9 / .02em（base.css:56） */
+  --ed-text-body-font-size:      16px;
+  --ed-text-body-line-height:    1.9;
+  --ed-text-body-letter-spacing: 0.02em;
+
+  /* ボタンは明朝 700（base.css:131「よくあるご質問の見出しと同じ明朝に統一」）。影は内側の輪＋下に落ちる暗い影 */
+  --ed-button-primary-text-font-family:    var(--ed-font-heading);
+  --ed-button-primary-text-font-size:      18px;    /* .btn--fv 18（lg は 16.5） */
+  --ed-button-primary-text-font-weight:    700;
+  --ed-button-primary-text-line-height:    1.3;
+  --ed-button-primary-text-letter-spacing: 0.04em;
+  --ed-button-primary-shadow:        var(--ed-shadow-cta-ink);
+  --ed-button-primary-shadow-hover:  var(--ed-shadow-cta-ink-hover);
+
+  /* SP は 767px まで全幅（none でなく 100% にする＝追従CTA の right: calc() を壊さない）。PC の 390px 柱は patterns/pc-layout.md の B 型 */
+  --ed-layout-sp-max-width: 100%;
+
+  /* 欧文の飾り層（FV 名札 Oswald・小ラベル IBM Plex Mono）。和文を渡さない */
+  --ed-font-display-en: var(--ed-base-font-condensed);
+  --ed-font-mono:       var(--ed-base-font-mono);
+}
