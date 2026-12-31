@@ -26,6 +26,10 @@
 
   document.getElementById('session-label').textContent = sessionText(sessionId);
   document.getElementById('dup-note').hidden = params.get('dup') !== '1';
+  /* 同じメールアドレスからの申込が上限を超えたときは、確認メールを担当者が確かめてから送る（Apps Script の保留） */
+  var held = params.get('held') === '1';
+  document.getElementById('held-note').hidden = !held;
+  document.getElementById('mail-note').hidden = held;
 
   var lineBtn = document.getElementById('line-btn');
   if (C.lineUrl) {

@@ -174,6 +174,7 @@
   function goThanks(body, payload) {
     var q = new URLSearchParams({ from: payload.from, r: payload.session });
     if (body.duplicate === 'same_entry') { q.set('dup', '1'); }
+    if (body.held === true) { q.set('held', '1'); }
     location.assign('../thanks/?' + q.toString());
   }
 
@@ -200,6 +201,7 @@
       setSending(false);
       if (body && body.errors) { showErrors(body.errors); statusEl.textContent = '入力内容をご確認ください。'; return; }
       if (body && body.error === 'rate_limited') { statusEl.textContent = '同じメールアドレスからのお申し込みが続いています。しばらく時間をおいてから、もう一度お試しください。'; return; }
+      if (body && body.error === 'closed') { statusEl.textContent = 'ただいまお申し込みの受け付けを一時停止しています。時間をおいてお試しいただくか、info@edfuture2022.org へご連絡ください。'; return; }
       if (body && body.error === 'bot_check') { statusEl.textContent = '確認のチェックが完了していません。チェックを済ませてから、もう一度「申し込む」を押してください。'; resetTurnstile(); return; }
       statusEl.textContent = failMessage();
     }).catch(function () {
