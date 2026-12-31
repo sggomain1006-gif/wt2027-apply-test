@@ -215,7 +215,7 @@
     if (!C.turnstileSiteKey || !box) { return; }
     box.hidden = false;
     window.wt27TurnstileReady = function () {
-      turnstileWidget = window.turnstile.render(box, { sitekey: C.turnstileSiteKey, language: 'ja' });
+      turnstileWidget = window.turnstile.render(box, { sitekey: C.turnstileSiteKey, action: 'apply', language: 'ja' });
     };
     var s = document.createElement('script');
     s.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?onload=wt27TurnstileReady&render=explicit';

@@ -60,11 +60,14 @@ var WT27Rules = (function () {
   function isStudent(role) { return role === ROLE_STUDENT_HS || role === ROLE_STUDENT_UNIV; }
 
   /* 文字の向きを変える記号・ゼロ幅の文字（表示をごまかすのに使われる。12-31 攻撃検証 L3） */
-  var INVISIBLE = /[\u200B-\u200F\u202A-\u202E\u2060-\u2069\uFEFF]/g;
+  /* 見えない文字: ソフトハイフン・アラビア文字の向きの記号・ハングルの埋め字・モンゴル文字の区切り・ゼロ幅・向きの記号・異体字の選択子・タグ文字（12-31 攻撃検証2回目 M-A で追加） */
+  var INVISIBLE = /[\u00AD\u061C\u115F\u1160\u180E\u200B-\u200F\u202A-\u202E\u2060-\u206F\u3164\uFE00-\uFE0F\uFEFF\uFFA0\uFFF9-\uFFFB]|\uDB40[\uDC00-\uDDEF]/g;
+  /* 改行として表示されうる文字（行区切り・段落区切り・次行） */
+  var LINE_LIKE = /[\u0085\u2028\u2029]/g;
   /** 複数行の欄（質問・その他）用: 前後の空白と、改行・タブ以外の制御文字と見えない文字を除く */
   function multiline(v) {
     if (typeof v !== 'string') { return ''; }
-    return v.replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/g, '').replace(INVISIBLE, '').trim();
+    return v.replace(LINE_LIKE, '\n').replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F-\u009F]/g, '').replace(INVISIBLE, '').trim();
   }
   /** 1行の欄用: さらに改行・タブを空白1つにまとめる（確認メールの本文に行を差し込ませない。12-31 攻撃検証 M1） */
   function text(v) {
@@ -77,20 +80,28 @@ var WT27Rules = (function () {
   }
   function normalizeEmail(email) { return text(email).toLowerCase(); }
   /* 同じ受信箱に届く別表記を1つにまとめる（+ 以降を除く・Gmail はドットを無視）。回数の上限と重複の判定だけに使う（12-31 攻撃検証 M2） */
+  /* 同じ受信箱に届く別のドメイン（12-31 攻撃検証2回目 M-B） */
+  var DOMAIN_ALIAS = { 'googlemail.com': 'gmail.com', 'me.com': 'icloud.com', 'mac.com': 'icloud.com',
+    'protonmail.com': 'proton.me', 'protonmail.ch': 'proton.me', 'pm.me': 'proton.me' };
   function inboxKey(email) {
     var e = normalizeEmail(email);
     var at = e.lastIndexOf('@');
     if (at < 1) { return e; }
     var local = e.slice(0, at).split('+')[0];
     var domain = e.slice(at + 1);
-    if (domain === 'googlemail.com') { domain = 'gmail.com'; }
+    if (Object.prototype.hasOwnProperty.call(DOMAIN_ALIAS, domain)) { domain = DOMAIN_ALIAS[domain]; }
     if (domain === 'gmail.com') { local = local.replace(/\./g, ''); }
     return local + '@' + domain;
   }
   /* 宛先に使うので厳しめにする: カンマ・セミコロン・山かっこ・引用符・空白は通さない（1つの欄から複数の宛先へ送らせない） */
   function isEmail(email) { return /^[A-Za-z0-9.!#$%&*+\/=?^_`{|}~-]+@[A-Za-z0-9-]+(\.[A-Za-z0-9-]+)+$/.test(email); }
   /* お名前は確認メールの本文に入るので、URL を書けないようにする（他人宛ての迷惑メールに使わせない） */
-  function hasUrl(value) { return /(https?:|:\/\/|www\.|[A-Za-z0-9-]+\.[A-Za-z]{2,}\/)/i.test(value); }
+  /* 全角英数字は半角に直してから見る。スラッシュの無い裸のドメイン（lin.ee）と「。」区切りも URL とみなす（Gmail は裸のドメインを自動でリンクにする。12-31 攻撃検証2回目 M-A）。
+     「J. Smith」のように点のあとに空白がある名前は通す */
+  function hasUrl(value) {
+    var v = typeof value.normalize === 'function' ? value.normalize('NFKC') : value;
+    return /(https?:|:\/\/|[A-Za-z0-9-]+[.\u3002][A-Za-z]{2,})/i.test(v);
+  }
 
   function cleanFrom(v) {
     var f = text(v);
