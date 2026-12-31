@@ -59,10 +59,16 @@ var WT27Rules = (function () {
 
   function isStudent(role) { return role === ROLE_STUDENT_HS || role === ROLE_STUDENT_UNIV; }
 
-  /** 文字列に直し、前後の空白と制御文字（改行・タブ以外）を除く */
-  function text(v) {
+  /* 文字の向きを変える記号・ゼロ幅の文字（表示をごまかすのに使われる。12-31 攻撃検証 L3） */
+  var INVISIBLE = /[\u200B-\u200F\u202A-\u202E\u2060-\u2069\uFEFF]/g;
+  /** 複数行の欄（質問・その他）用: 前後の空白と、改行・タブ以外の制御文字と見えない文字を除く */
+  function multiline(v) {
     if (typeof v !== 'string') { return ''; }
-    return v.replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/g, '').trim();
+    return v.replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/g, '').replace(INVISIBLE, '').trim();
+  }
+  /** 1行の欄用: さらに改行・タブを空白1つにまとめる（確認メールの本文に行を差し込ませない。12-31 攻撃検証 M1） */
+  function text(v) {
+    return multiline(v).replace(/[\t\r\n]+/g, ' ');
   }
   function list(v) {
     if (!Array.isArray(v)) { return []; }
@@ -70,6 +76,17 @@ var WT27Rules = (function () {
     return v.map(text).filter(function (x) { if (!x || seen[x]) { return false; } seen[x] = true; return true; });
   }
   function normalizeEmail(email) { return text(email).toLowerCase(); }
+  /* 同じ受信箱に届く別表記を1つにまとめる（+ 以降を除く・Gmail はドットを無視）。回数の上限と重複の判定だけに使う（12-31 攻撃検証 M2） */
+  function inboxKey(email) {
+    var e = normalizeEmail(email);
+    var at = e.lastIndexOf('@');
+    if (at < 1) { return e; }
+    var local = e.slice(0, at).split('+')[0];
+    var domain = e.slice(at + 1);
+    if (domain === 'googlemail.com') { domain = 'gmail.com'; }
+    if (domain === 'gmail.com') { local = local.replace(/\./g, ''); }
+    return local + '@' + domain;
+  }
   /* 宛先に使うので厳しめにする: カンマ・セミコロン・山かっこ・引用符・空白は通さない（1つの欄から複数の宛先へ送らせない） */
   function isEmail(email) { return /^[A-Za-z0-9.!#$%&*+\/=?^_`{|}~-]+@[A-Za-z0-9-]+(\.[A-Za-z0-9-]+)+$/.test(email); }
   /* お名前は確認メールの本文に入るので、URL を書けないようにする（他人宛ての迷惑メールに使わせない） */
@@ -121,7 +138,7 @@ var WT27Rules = (function () {
       grade: text(d.grade), gradeOther: text(d.gradeOther),
       session: text(d.session), programs: list(d.programs),
       triggers: list(d.triggers), triggerOther: text(d.triggerOther),
-      question: text(d.question), note: text(d.note), agree: d.agree === true,
+      question: multiline(d.question), note: multiline(d.note), agree: d.agree === true,
       from: cleanFrom(d.from), s: cleanS(d.s), landing: text(d.landing).slice(0, LIMITS.landing),
       firstTouch: cleanTouch(d.firstTouch), lastTouch: cleanTouch(d.lastTouch),
       requestId: text(d.requestId)
@@ -183,7 +200,7 @@ var WT27Rules = (function () {
   return {
     OPTIONS: OPTIONS, OTHER: OTHER, FROM_TO_PROGRAM: FROM_TO_PROGRAM, LIMITS: LIMITS,
     sessionLabel: sessionLabel, sessionChoices: sessionChoices, isStudent: isStudent,
-    validate: validate, normalizeEmail: normalizeEmail, cleanFrom: cleanFrom,
+    validate: validate, normalizeEmail: normalizeEmail, inboxKey: inboxKey, cleanFrom: cleanFrom,
     displayChoice: displayChoice, displayTriggers: displayTriggers
   };
 })();
