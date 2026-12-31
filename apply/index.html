@@ -3,17 +3,20 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>【事前説明会申し込み】ワールド寺子屋 夏2027｜NPO法人EdFuture</title>
-<meta name="description" content="ワールド寺子屋 夏2027（シンガポール・サンフランシスコ・アイルランド）のオンライン説明会の申し込みフォームです。">
+<title>【事前説明会申し込み】EdFuture夏プログラム｜NPO法人EdFuture</title>
+<meta name="description" content="EdFuture夏プログラム（シンガポール・サンフランシスコ・アイルランド）のオンライン説明会の申し込みフォームです。">
 <meta name="robots" content="noindex">
+<!-- 12-24 追加: 読み込める先を絞る（Apps Script・Turnstile・GA4・Google Fonts だけ）。本番のサーバーで同じ内容のヘッダーを付けられるなら、そちらを優先する -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://challenges.cloudflare.com https://www.googletagmanager.com; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com; frame-src https://challenges.cloudflare.com; img-src 'self' data: https://www.google-analytics.com https://www.googletagmanager.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; form-action 'self'; base-uri 'self'; object-src 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <link rel="icon" href="../assets/favicon.ico" sizes="any">
 <link rel="icon" href="../assets/favicon-32.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
 <!-- OGP は仮（最後に差し替える）。og:image は公開先の絶対 URL にする -->
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="NPO法人EdFuture">
-<meta property="og:title" content="【事前説明会申し込み】ワールド寺子屋 夏2027">
-<meta property="og:description" content="ワールド寺子屋 夏2027（シンガポール・サンフランシスコ・アイルランド）のオンライン説明会の申し込みフォームです。">
+<meta property="og:title" content="【事前説明会申し込み】EdFuture夏プログラム">
+<meta property="og:description" content="EdFuture夏プログラム（シンガポール・サンフランシスコ・アイルランド）のオンライン説明会の申し込みフォームです。">
 <meta property="og:image" content="https://edfuture.jp/world-terakoya-2027/assets/ogp.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -21,11 +24,11 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@400;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap">
-<link rel="stylesheet" href="../tokens.css?v=20261210i">
-<link rel="stylesheet" href="../themes/wt-summer-2027.css?v=20261210i">
-<link rel="stylesheet" href="../css/base.css?v=20261210i">
-<link rel="stylesheet" href="../css/components.css?v=20261210i">
-<link rel="stylesheet" href="../css/form.css?v=20261210i">
+<link rel="stylesheet" href="../tokens.css?v=20261230a">
+<link rel="stylesheet" href="../themes/wt-summer-2027.css?v=20261230a">
+<link rel="stylesheet" href="../css/base.css?v=20261230a">
+<link rel="stylesheet" href="../css/components.css?v=20261230a">
+<link rel="stylesheet" href="../css/form.css?v=20261230a">
 <script>document.documentElement.classList.replace('no-js', 'js');</script>
 </head>
 <body class="fpage">
@@ -42,9 +45,9 @@
     <!-- 冒頭の説明（2026年度のフォームのセクション1の説明文を写し、年度・プログラム・日程だけ替えた） -->
     <section class="fcard fcard--intro" aria-labelledby="form-title">
       <img class="fcard__banner" src="../assets/apply-banner-800.webp" srcset="../assets/apply-banner-800.webp 800w, ../assets/apply-banner.webp 1600w" sizes="(min-width: 768px) 640px, 100vw" width="1600" height="640" alt="ワールド寺子屋の研修で、講師の話を聞く高校生" fetchpriority="high">
-      <h1 class="fcard__title t-h3" id="form-title">【事前説明会申し込み】ワールド寺子屋 夏2027</h1>
-      <p>ワールド寺子屋 夏2027 シンガポール、サンフランシスコ、アイルランドプログラムの説明会申し込みフォームです。</p>
-      <p>ワールド寺子屋プログラムウェブサイト：<a class="flink" id="lp-link" href="https://edfuture.jp/world-terakoya-2027/">https://edfuture.jp/world-terakoya-2027/</a></p>
+      <h1 class="fcard__title t-h3" id="form-title">【事前説明会申し込み】EdFuture夏プログラム</h1>
+      <p>EdFuture夏プログラム（シンガポール・サンフランシスコ・アイルランド）の説明会申し込みフォームです。</p>
+      <p>EdFuture夏プログラム ウェブサイト：<a class="flink" id="lp-link" href="https://edfuture.jp/world-terakoya-2027/">https://edfuture.jp/world-terakoya-2027/</a></p>
       <div class="fintro__dates">
         <p class="fintro__h"><b>【説明会日程】</b>　※オンライン開催</p>
         <ul class="fdates" id="session-list"></ul>
@@ -188,6 +191,7 @@
 
     <div class="fsubmit">
       <p class="fsubmit__email" id="email-echo" hidden>確認メールの送り先：<b id="email-echo-value"></b><br>誤りがあるとメールが届きません。</p>
+      <div class="turnstile-box" id="turnstile-box" hidden></div>
       <div class="cta-block">
         <button class="btn btn--block" type="submit" id="submit-btn" data-cta="apply_submit">
           <span class="btn__main" id="submit-label">申し込む</span>
@@ -205,10 +209,10 @@
   </div>
 </footer>
 
-<script src="../js/config.js?v=20261210i"></script>
-<script src="../js/sessions.js?v=20261210i"></script>
-<script src="../js/rules.js?v=20261210i"></script>
-<script src="../js/track.js?v=20261210i"></script>
-<script src="../js/apply.js?v=20261210i"></script>
+<script src="../js/config.js?v=20261230a"></script>
+<script src="../js/sessions.js?v=20261230a"></script>
+<script src="../js/rules.js?v=20261230a"></script>
+<script src="../js/track.js?v=20261230a"></script>
+<script src="../js/apply.js?v=20261230a"></script>
 </body>
 </html>

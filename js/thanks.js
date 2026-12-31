@@ -39,7 +39,7 @@
   }
   lineBtn.addEventListener('click', function () { T.event('thanks_line_click', { from: from }); });
 
-  var message = 'ワールド寺子屋 夏2027 の説明会（オンライン）があります。 ' + shareUrl();
+  var message = 'EdFuture夏プログラムの説明会（オンライン）があります。 ' + shareUrl();
   var shareLine = document.getElementById('share-line');
   shareLine.href = 'https://line.me/R/share?text=' + encodeURIComponent(message);
   shareLine.addEventListener('click', function () { T.event('thanks_share_click', { method: 'line', from: from }); });

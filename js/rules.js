@@ -31,6 +31,7 @@ var WT27Rules = (function () {
 
   var LIMITS = { email: 254, name: 50, kana: 50, school: 80, other: 60, long: 2000, requestId: 64, utm: 150, s: 20, landing: 300 };
   var REQUIRED_MSG = 'この質問は必須です';
+  var URL_MSG = 'URL は入力できません';
 
   var WEEKDAYS = ['日', '月', '火', '水', '木', '金', '土'];
   var JST_OFFSET_MS = 9 * 60 * 60 * 1000;
@@ -69,7 +70,10 @@ var WT27Rules = (function () {
     return v.map(text).filter(function (x) { if (!x || seen[x]) { return false; } seen[x] = true; return true; });
   }
   function normalizeEmail(email) { return text(email).toLowerCase(); }
-  function isEmail(email) { return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email); }
+  /* 宛先に使うので厳しめにする: カンマ・セミコロン・山かっこ・引用符・空白は通さない（1つの欄から複数の宛先へ送らせない） */
+  function isEmail(email) { return /^[A-Za-z0-9.!#$%&*+\/=?^_`{|}~-]+@[A-Za-z0-9-]+(\.[A-Za-z0-9-]+)+$/.test(email); }
+  /* お名前は確認メールの本文に入るので、URL を書けないようにする（他人宛ての迷惑メールに使わせない） */
+  function hasUrl(value) { return /(https?:|:\/\/|www\.|[A-Za-z0-9-]+\.[A-Za-z]{2,}\/)/i.test(value); }
 
   function cleanFrom(v) {
     var f = text(v);
@@ -129,6 +133,8 @@ var WT27Rules = (function () {
     else if (normalizeEmail(v.emailConfirm) !== normalizeEmail(v.email)) { errors.emailConfirm = 'メールアドレスが一致しません'; }
     if (!v.name) { errors.name = REQUIRED_MSG; } else { checkLength(errors, 'name', v.name, LIMITS.name); }
     if (!v.kana) { errors.kana = REQUIRED_MSG; } else { checkLength(errors, 'kana', v.kana, LIMITS.kana); }
+    if (v.name && hasUrl(v.name)) { errors.name = URL_MSG; }
+    if (v.kana && hasUrl(v.kana)) { errors.kana = URL_MSG; }
     checkChoice(errors, 'role', v.role, v.roleOther, OPTIONS.role, true);
     checkLength(errors, 'roleOther', v.roleOther, LIMITS.other);
 

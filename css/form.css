@@ -117,3 +117,4 @@ legend.fq__label + * { clear: both; }
   .fdates li::before { content: '・'; }
   .fcard__banner { width: calc(100% + 2 * var(--ed-space-6)); margin: 0 calc(-1 * var(--ed-space-6)) var(--ed-space-4); }
 }
+.turnstile-box{display:flex;justify-content:center;margin:0 0 16px}

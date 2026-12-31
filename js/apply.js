@@ -15,6 +15,7 @@
   var from = R.cleanFrom(params.get('from'));
   var requestId = newRequestId();
   var started = false;
+  var shownAt = Date.now();   /* 入力にかかった時間を送る（3 秒未満は機械とみなして受け付けない・Code.gs） */
   var sending = false;
 
   function newRequestId() {
@@ -99,6 +100,8 @@
       question: val('question'), note: val('note'),
       agree: form.querySelector('[name="agree"]').checked,
       website: val('website'),
+      elapsedMs: Date.now() - shownAt,
+      turnstileToken: turnstileToken(),
       from: from, s: t.s, landing: t.landing, firstTouch: t.firstTouch, lastTouch: t.lastTouch,
       requestId: requestId
     };
@@ -196,6 +199,8 @@
       }
       setSending(false);
       if (body && body.errors) { showErrors(body.errors); statusEl.textContent = '入力内容をご確認ください。'; return; }
+      if (body && body.error === 'rate_limited') { statusEl.textContent = '同じメールアドレスからのお申し込みが続いています。しばらく時間をおいてから、もう一度お試しください。'; return; }
+      if (body && body.error === 'bot_check') { statusEl.textContent = '確認のチェックが完了していません。チェックを済ませてから、もう一度「申し込む」を押してください。'; resetTurnstile(); return; }
       statusEl.textContent = failMessage();
     }).catch(function () {
       setSending(false);
@@ -203,6 +208,27 @@
     });
   }
 
+  /* ---------- Cloudflare Turnstile（config.js に turnstileSiteKey を入れたときだけ表示する） ---------- */
+  var turnstileWidget = null;
+  function initTurnstile() {
+    var box = document.getElementById('turnstile-box');
+    if (!C.turnstileSiteKey || !box) { return; }
+    box.hidden = false;
+    window.wt27TurnstileReady = function () {
+      turnstileWidget = window.turnstile.render(box, { sitekey: C.turnstileSiteKey, language: 'ja' });
+    };
+    var s = document.createElement('script');
+    s.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?onload=wt27TurnstileReady&render=explicit';
+    s.async = true; s.defer = true;
+    document.head.appendChild(s);
+  }
+  function turnstileToken() {
+    if (!window.turnstile || turnstileWidget === null) { return ''; }
+    return window.turnstile.getResponse(turnstileWidget) || '';
+  }
+  function resetTurnstile() { if (window.turnstile && turnstileWidget !== null) { window.turnstile.reset(turnstileWidget); } }
+
+  initTurnstile();
   renderChoices();
   syncStudentSection();
   form.addEventListener('change', function (e) { if (e.target.name === 'role') { syncStudentSection(); } });
